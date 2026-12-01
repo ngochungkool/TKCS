@@ -5091,6 +5091,7 @@ const server = http.createServer(async (req, res) => {
   else if (cleanRoute === '/hanh-chinh-khoa') cleanRoute = '/hanh-chinh-khoa.html';
   else if (cleanRoute === '/di-buong-hang-ngay' || cleanRoute === '/di-buong') cleanRoute = '/di-buong-hang-ngay.html';
   else if (cleanRoute === '/bao-cao-giao-ban' || cleanRoute === '/giao-ban') cleanRoute = '/bao-cao-giao-ban.html';
+  else if (cleanRoute === '/tuong-trinh-phau-thuat' || cleanRoute === '/tuong-trinh' || cleanRoute === '/ttpt') cleanRoute = '/tuong-trinh-phau-thuat.html';
   else if (cleanRoute === '/dang-nhap' || cleanRoute === '/login') cleanRoute = '/dang-nhap.html';
 
   // Protect sensitive credential and session files from direct HTTP static download
@@ -5106,7 +5107,8 @@ const server = http.createServer(async (req, res) => {
     '/quan-ly-user.html',
     '/hanh-chinh-khoa.html',
     '/di-buong-hang-ngay.html',
-    '/bao-cao-giao-ban.html'
+    '/bao-cao-giao-ban.html',
+    '/tuong-trinh-phau-thuat.html'
   ];
 
   if (protectedPages.includes(cleanRoute)) {
