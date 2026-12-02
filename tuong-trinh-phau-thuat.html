@@ -1424,6 +1424,7 @@
     }
 
     function generateLumbarEndoscopic(params) {
+      const portalMode = params.portalMode === "biportal" ? "biportal" : "uniportal";
       const approach = params.approach === "transforaminal" ? "transforaminal" : "interlaminar";
       const side = params.side === "right" ? "right" : "left";
       const sideText = side === "left" ? "bên trái" : "bên phải";
@@ -1431,6 +1432,7 @@
       const rawLen = String(params.incisionLengthMm || "").trim();
       const lenPhrase = rawLen ? rawLen + " mm" : "... mm";
       const foraminoplasty = Boolean(params.foraminoplasty);
+      const ubeDrain = params.ubeDrain !== false;
 
       const analysis = analyzeVertebrae(LUMBAR_VERTS, params.selectedVerts);
       const count = analysis.discLevels.length;
@@ -1455,22 +1457,34 @@
         "- Đặt bệnh nhân nằm sấp trên đệm kê ngực - chậu."
       ];
 
-      if (approach === "interlaminar") {
+      if (portalMode === "biportal") {
+        lines.push(
+          `- Định vị ${windowPrefix} ${discText} ${sideText} dưới C-arm, đánh dấu 02 cổng nội soi cạnh đường giữa ${sideText} (~2–3 cm).`,
+          `- Rạch da 02 lỗ (~${lenPhrase}/lỗ) tạo cổng quan sát và cổng thao tác, nong tách cơ tạo khoang làm việc ${sideText}.`,
+          "- Đưa ống soi tưới rửa liên tục qua cổng quan sát và dụng cụ qua cổng thao tác, cầm máu mô mềm bằng RF.",
+          `- Dùng khoan mài và Kerrison mở bờ dưới bản sống, cắt dây chằng vàng bộc lộ màng cứng và ${rootPrefix} ${rootText} ${sideText}.`,
+          `- Vén nhẹ ${rootPrefix} vào giữa (sang ${oppSideText}), bộc lộ và lấy bỏ khối nhân đệm thoát vị cùng nhân nhầy lỏng lẻo ${levelPrefix} ${discText}.`,
+          `- Cầm máu kỹ bằng đầu đốt RF; kiểm tra thấy ${rootPrefix} ${rootText} ${sideText} di động tự do, giải ép tốt.`,
+          ubeDrain
+            ? "- Rút hệ thống nội soi 2 cổng, đặt 01 dẫn lưu qua cổng thao tác, khâu đóng da hai lỗ mổ."
+            : "- Rút hệ thống nội soi 2 cổng, khâu đóng da hai lỗ mổ."
+        );
+      } else if (approach === "interlaminar") {
         lines.push(
           `- Định vị ${windowPrefix} ${discText} ${sideText} dưới C-arm.`,
-          `- Rạch da thắt lưng ${sideText} (~${lenPhrase}).`,
-          "- Nong tách cơ bằng bộ nong tuần tự, đặt working cannula tì lên dây chằng vàng và đưa nội soi có tưới rửa liên tục vào.",
+          `- Rạch da 01 lỗ thắt lưng ${sideText} (~${lenPhrase}).`,
+          "- Nong tách cơ bằng bộ nong tuần tự, đặt working cannula tì lên dây chằng vàng và đưa hệ thống nội soi 1 cổng tưới rửa liên tục vào.",
           `- Cắt dây chằng vàng bộc lộ khoang ngoài màng cứng và ${rootPrefix} ${rootText} ${sideText}.`,
           `- Vén nhẹ ${rootPrefix} vào giữa (sang ${oppSideText}), bộc lộ khối thoát vị ${levelPrefix} ${discText}.`,
           "- Lấy bỏ khối nhân đệm thoát vị và nhân nhầy thoái hóa lỏng lẻo, cầm máu kỹ bằng đầu đốt RF lưỡng cực.",
           `- Kiểm tra dưới nội soi thấy ${rootPrefix} ${rootText} ${sideText} di động tự do, không còn chảy máu.`,
-          "- Rút nội soi và ống thao tác, khâu đóng da."
+          "- Rút hệ thống nội soi 1 cổng và ống thao tác, khâu đóng da."
         );
       } else {
         lines.push(
           `- Định vị đường vào sau-bên ${sideText} hướng vào ${foramenPrefix} ${discText} dưới C-arm thẳng - nghiêng.`,
           "- Chọc kim qua tam giác an toàn Kambin vào lỗ liên hợp, luồn guide wire.",
-          `- Rạch da thắt lưng ${sideText} (~${lenPhrase}), nong mở đường hầm bằng bộ nong tuần tự.`
+          `- Rạch da 01 lỗ thắt lưng ${sideText} (~${lenPhrase}), nong mở đường hầm bằng bộ nong tuần tự.`
         );
         if (foraminoplasty) {
           lines.push(
@@ -1478,11 +1492,11 @@
           );
         }
         lines.push(
-          "- Đặt working cannula và đưa hệ thống nội soi tưới rửa liên tục vào lỗ liên hợp.",
+          "- Đặt working cannula và đưa hệ thống nội soi 1 cổng tưới rửa liên tục vào lỗ liên hợp.",
           `- Bộc lộ vòng xơ sau-bên và khối thoát vị ${levelPrefix} ${discText} chèn ép ${rootPrefix} ${rootText}.`,
           "- Lấy bỏ khối nhân đệm thoát vị và nhân nhầy thoái hóa lỏng lẻo, cầm máu kỹ bằng đầu đốt RF lưỡng cực.",
           `- Kiểm tra dưới nội soi thấy ${rootPrefix} ${rootText} ${sideText} di động tự do, không còn chảy máu.`,
-          "- Rút nội soi và ống thao tác, khâu đóng da."
+          "- Rút hệ thống nội soi 1 cổng và ống thao tác, khâu đóng da."
         );
       }
 
@@ -2473,14 +2487,17 @@
         shortTag: "Nội soi TVĐĐ",
         shortTitle: "Nội soi lấy nhân đệm thoát vị thắt lưng",
         fullTitle: "PHẪU THUẬT NỘI SOI LẤY NHÂN ĐỆM THOÁT VỊ CỘT SỐNG THẮT LƯNG",
-        keywords: "noi soi tvdd thoat vi dia dem that lung endoscopic peld peid ield teld kambin",
+        keywords: "noi soi tvdd thoat vi dia dem that lung endoscopic peld peid ield teld kambin 1 cong 2 cong ube biportal uniportal bess",
         supportsDualSide: true,
         defaultState: () => ({
+          portalMode: "uniportal",
           approach: "interlaminar",
           side: "left",
           selectedVerts: ["L4", "L5"],
           incisionLengthMm: "8",
-          foraminoplasty: false
+          autoIncisionMm: true,
+          foraminoplasty: false,
+          ubeDrain: true
         }),
         generate: generateLumbarEndoscopic
       },
@@ -4277,38 +4294,42 @@
     function renderLumbarEndoConfig(card, st) {
       const analysis = analyzeVertebrae(LUMBAR_VERTS, st.selectedVerts);
       const roots = getLumbarTraversingRoots(analysis.discLevels);
+      const portalMode = st.portalMode === "biportal" ? "biportal" : "uniportal";
 
-      // Row 1: Approach + side
+      // Row 1: Portal system (Uniportal vs Biportal UBE) + Side
       const row1 = document.createElement("div");
       row1.className = "config-row";
 
-      const appBlock = document.createElement("div");
-      appBlock.className = "field-block";
-      const appLabel = document.createElement("div");
-      appLabel.className = "field-label";
-      appLabel.textContent = "Đường tiếp cận";
-      appBlock.appendChild(appLabel);
+      const portalBlock = document.createElement("div");
+      portalBlock.className = "field-block";
+      const portalLabel = document.createElement("div");
+      portalLabel.className = "field-label";
+      portalLabel.textContent = "Hệ thống nội soi";
+      portalBlock.appendChild(portalLabel);
 
-      const appGroup = document.createElement("div");
-      appGroup.className = "seg-group";
+      const portalGroup = document.createElement("div");
+      portalGroup.className = "seg-group";
       [
-        { val: "interlaminar", label: "Đường liên bản sống (Interlaminar)" },
-        { val: "transforaminal", label: "Qua lỗ liên hợp (Transforaminal)" }
+        { val: "uniportal", label: "Nội soi 1 cổng (Uniportal)" },
+        { val: "biportal", label: "Nội soi 2 cổng (UBE)" }
       ].forEach((opt) => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "seg-btn" + (st.approach === opt.val ? " active" : "");
+        b.className = "seg-btn" + (portalMode === opt.val ? " active" : "");
         b.textContent = opt.label;
         b.addEventListener("click", () => {
-          st.approach = opt.val;
+          st.portalMode = opt.val;
+          if (st.autoIncisionMm !== false) {
+            st.incisionLengthMm = opt.val === "biportal" ? "10" : "8";
+          }
           clearManualEdits();
           renderConfig();
           renderOutput();
         });
-        appGroup.appendChild(b);
+        portalGroup.appendChild(b);
       });
-      appBlock.appendChild(appGroup);
-      row1.appendChild(appBlock);
+      portalBlock.appendChild(portalGroup);
+      row1.appendChild(portalBlock);
 
       const sideBlock = document.createElement("div");
       sideBlock.className = "field-block";
@@ -4338,6 +4359,41 @@
       sideBlock.appendChild(sideGroup);
       row1.appendChild(sideBlock);
       card.appendChild(row1);
+
+      // Row 1b (when uniportal): Approach
+      if (portalMode === "uniportal") {
+        const row1b = document.createElement("div");
+        row1b.className = "config-row";
+
+        const appBlock = document.createElement("div");
+        appBlock.className = "field-block full";
+        const appLabel = document.createElement("div");
+        appLabel.className = "field-label";
+        appLabel.textContent = "Đường tiếp cận";
+        appBlock.appendChild(appLabel);
+
+        const appGroup = document.createElement("div");
+        appGroup.className = "seg-group";
+        [
+          { val: "interlaminar", label: "Đường liên bản sống (IELD/PEID)" },
+          { val: "transforaminal", label: "Qua lỗ liên hợp (TELD/PELD)" }
+        ].forEach((opt) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "seg-btn" + (st.approach === opt.val ? " active" : "");
+          b.textContent = opt.label;
+          b.addEventListener("click", () => {
+            st.approach = opt.val;
+            clearManualEdits();
+            renderConfig();
+            renderOutput();
+          });
+          appGroup.appendChild(b);
+        });
+        appBlock.appendChild(appGroup);
+        row1b.appendChild(appBlock);
+        card.appendChild(row1b);
+      }
 
       // Row 2: Vertebra chain selector
       const row2 = document.createElement("div");
@@ -4429,7 +4485,7 @@
       row2.appendChild(vertBlock);
       card.appendChild(row2);
 
-      // Row 3: Incision size (mm) + optional foraminoplasty
+      // Row 3: Incision size (mm) + optional foraminoplasty / UBE drain
       const row3 = document.createElement("div");
       row3.className = "config-row";
 
@@ -4437,7 +4493,8 @@
       lenBlock.className = "field-block";
       const lenLabel = document.createElement("div");
       lenLabel.className = "field-label";
-      lenLabel.textContent = "Kích thước rạch da";
+      lenLabel.textContent =
+        portalMode === "biportal" ? "Kích thước mỗi lỗ rạch da" : "Kích thước rạch da";
       lenBlock.appendChild(lenLabel);
 
       const lenWrap = document.createElement("div");
@@ -4451,6 +4508,7 @@
       lenInput.value = st.incisionLengthMm;
       lenInput.addEventListener("input", (e) => {
         st.incisionLengthMm = e.target.value;
+        st.autoIncisionMm = false;
         clearManualEdits();
         renderOutput();
       });
@@ -4462,7 +4520,7 @@
       lenBlock.appendChild(lenWrap);
       row3.appendChild(lenBlock);
 
-      if (st.approach === "transforaminal") {
+      if (portalMode === "uniportal" && st.approach === "transforaminal") {
         const forBlock = document.createElement("div");
         forBlock.className = "field-block";
         const forLabel = document.createElement("div");
@@ -4490,6 +4548,34 @@
         });
         forBlock.appendChild(forGroup);
         row3.appendChild(forBlock);
+      } else if (portalMode === "biportal") {
+        const drainBlock = document.createElement("div");
+        drainBlock.className = "field-block";
+        const drainLabel = document.createElement("div");
+        drainLabel.className = "field-label";
+        drainLabel.textContent = "Dẫn lưu cổng thao tác";
+        drainBlock.appendChild(drainLabel);
+
+        const drainGroup = document.createElement("div");
+        drainGroup.className = "seg-group";
+        [
+          { val: true, label: "Có đặt 01 dẫn lưu" },
+          { val: false, label: "Không đặt dẫn lưu" }
+        ].forEach((opt) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "seg-btn" + ((st.ubeDrain !== false) === opt.val ? " active" : "");
+          b.textContent = opt.label;
+          b.addEventListener("click", () => {
+            st.ubeDrain = opt.val;
+            clearManualEdits();
+            renderConfig();
+            renderOutput();
+          });
+          drainGroup.appendChild(b);
+        });
+        drainBlock.appendChild(drainGroup);
+        row3.appendChild(drainBlock);
       }
 
       card.appendChild(row3);
