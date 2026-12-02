@@ -1,5 +1,5 @@
 {
-  "version": 1793544893538,
+  "version": 1796212959569,
   "rooms": [
     "Thần kinh 1",
     "Thần kinh 2",
@@ -4471,7 +4471,7 @@
         "hienCo": 0,
         "bhyt": 0
       },
-      "updatedAt": "2026-11-01T14:54:53.531Z"
+      "updatedAt": "2026-12-02T12:02:39.567Z"
     },
     "tk2": {
       "roomKey": "tk2",
@@ -6768,7 +6768,7 @@
         "hienCo": 0,
         "bhyt": 0
       },
-      "updatedAt": "2026-11-01T14:54:53.531Z"
+      "updatedAt": "2026-12-02T12:02:39.567Z"
     },
     "tk3": {
       "roomKey": "tk3",
@@ -7981,7 +7981,7 @@
         "hienCo": 0,
         "bhyt": 0
       },
-      "updatedAt": "2026-11-01T14:54:53.531Z"
+      "updatedAt": "2026-12-02T12:02:39.567Z"
     },
     "tk4": {
       "roomKey": "tk4",
@@ -11866,7 +11866,7 @@
         "hienCo": 0,
         "bhyt": 0
       },
-      "updatedAt": "2026-11-01T14:54:53.531Z"
+      "updatedAt": "2026-12-02T12:02:39.567Z"
     },
     "hstk": {
       "roomKey": "hstk",
@@ -12769,7 +12769,7 @@
         "hienCo": 0,
         "bhyt": 0
       },
-      "updatedAt": "2026-11-01T14:54:53.531Z"
+      "updatedAt": "2026-12-02T12:02:39.567Z"
     }
   },
   "episodeConsultations": {},
@@ -22085,6 +22085,197 @@
       },
       "lastHisSyncTimeMs": 1793544893538,
       "lastHisSyncTime": "2026-11-01T14:54:53.538Z"
+    },
+    "2026-12-02": {
+      "dateKey": "2026-12-02",
+      "updatedAt": "2026-12-02T12:02:39.569Z",
+      "roomReports": {
+        "tk1": {
+          "roomKey": "tk1",
+          "roomName": "Thần kinh 1",
+          "status": "DRAFT",
+          "updatedAt": "2026-12-02T12:02:39.568Z",
+          "personnel": {
+            "nurses": "",
+            "nursesDay": "",
+            "nursesNight": "",
+            "orderly": "",
+            "xuatVien": 0,
+            "chamSocCap2": 0,
+            "hoiChan": 0,
+            "tangTren": 0,
+            "tangDuoi": 0
+          },
+          "census": {
+            "benhCu": 0,
+            "vaoKK": 0,
+            "vaoKhac": 0,
+            "moCT": 0,
+            "moCC": 0,
+            "raRH": 0,
+            "raKhac": 0,
+            "tuVong": 0,
+            "hienCo": 0,
+            "bhyt": 0
+          },
+          "admissions": [],
+          "discharges": [],
+          "emergencySurgeries": [],
+          "criticalNotes": ""
+        },
+        "tk2": {
+          "roomKey": "tk2",
+          "roomName": "Thần kinh 2",
+          "status": "DRAFT",
+          "updatedAt": "2026-12-02T12:02:39.568Z",
+          "personnel": {
+            "nurses": "",
+            "nursesDay": "",
+            "nursesNight": "",
+            "orderly": "",
+            "xuatVien": 0,
+            "chamSocCap2": 0,
+            "hoiChan": 0,
+            "tangTren": 0,
+            "tangDuoi": 0
+          },
+          "census": {
+            "benhCu": 0,
+            "vaoKK": 0,
+            "vaoKhac": 0,
+            "moCT": 0,
+            "moCC": 0,
+            "raRH": 0,
+            "raKhac": 0,
+            "tuVong": 0,
+            "hienCo": 0,
+            "bhyt": 0
+          },
+          "admissions": [],
+          "discharges": [],
+          "emergencySurgeries": [],
+          "criticalNotes": ""
+        },
+        "tk3": {
+          "roomKey": "tk3",
+          "roomName": "Thần kinh 3",
+          "status": "DRAFT",
+          "updatedAt": "2026-12-02T12:02:39.568Z",
+          "personnel": {
+            "nurses": "",
+            "nursesDay": "",
+            "nursesNight": "",
+            "orderly": "",
+            "xuatVien": 0,
+            "chamSocCap2": 0,
+            "hoiChan": 0,
+            "tangTren": 0,
+            "tangDuoi": 0
+          },
+          "census": {
+            "benhCu": 0,
+            "vaoKK": 0,
+            "vaoKhac": 0,
+            "moCT": 0,
+            "moCC": 0,
+            "raRH": 0,
+            "raKhac": 0,
+            "tuVong": 0,
+            "hienCo": 0,
+            "bhyt": 0
+          },
+          "admissions": [],
+          "discharges": [],
+          "emergencySurgeries": [],
+          "criticalNotes": ""
+        },
+        "tk4": {
+          "roomKey": "tk4",
+          "roomName": "Thần kinh 4",
+          "status": "DRAFT",
+          "updatedAt": "2026-12-02T12:02:39.568Z",
+          "personnel": {
+            "nurses": "",
+            "nursesDay": "",
+            "nursesNight": "",
+            "orderly": "",
+            "xuatVien": 0,
+            "chamSocCap2": 0,
+            "hoiChan": 0,
+            "tangTren": 0,
+            "tangDuoi": 0
+          },
+          "census": {
+            "benhCu": 0,
+            "vaoKK": 0,
+            "vaoKhac": 0,
+            "moCT": 0,
+            "moCC": 0,
+            "raRH": 0,
+            "raKhac": 0,
+            "tuVong": 0,
+            "hienCo": 0,
+            "bhyt": 0
+          },
+          "admissions": [],
+          "discharges": [],
+          "emergencySurgeries": [],
+          "criticalNotes": ""
+        },
+        "hstk": {
+          "roomKey": "hstk",
+          "roomName": "Hồi sức thần kinh",
+          "status": "DRAFT",
+          "updatedAt": "2026-12-02T12:02:39.568Z",
+          "personnel": {
+            "nurses": "",
+            "nursesDay": "",
+            "nursesNight": "",
+            "orderly": "",
+            "xuatVien": 0,
+            "chamSocCap2": 0,
+            "hoiChan": 0,
+            "tangTren": 0,
+            "tangDuoi": 0
+          },
+          "census": {
+            "benhCu": 0,
+            "vaoKK": 0,
+            "vaoKhac": 0,
+            "moCT": 0,
+            "moCC": 0,
+            "raRH": 0,
+            "raKhac": 0,
+            "tuVong": 0,
+            "hienCo": 0,
+            "bhyt": 0
+          },
+          "admissions": [],
+          "discharges": [],
+          "emergencySurgeries": [],
+          "criticalNotes": ""
+        }
+      },
+      "highlightCases": [],
+      "overall": {
+        "doctorsOnDuty": [],
+        "grandCensus": {
+          "benhCu": 0,
+          "vaoKK": 0,
+          "vaoKhac": 0,
+          "moCT": 0,
+          "moCC": 0,
+          "raRH": 0,
+          "raKhac": 0,
+          "tuVong": 0,
+          "hienCo": 0,
+          "bhyt": 0
+        },
+        "doctorNotes": "",
+        "approvedBy": ""
+      },
+      "lastHisSyncTimeMs": 1796212959569,
+      "lastHisSyncTime": "2026-12-02T12:02:39.569Z"
     }
   },
   "announcement": {
