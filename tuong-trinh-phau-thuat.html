@@ -735,7 +735,7 @@
       <img src="logo.png" alt="Logo Khoa Ngoại Thần Kinh - Cột Sống" class="dept-topbar-logo" width="42" height="42" />
       <div class="dept-topbar-titles">
         <span class="dept-topbar-main">KHOA NGOẠI THẦN KINH - CỘT SỐNG</span>
-        <span class="dept-topbar-sub">Tường Trình Phẫu Thuật Chuẩn Hóa (25 mẫu · ≤ 1024 ký tự HIS)</span>
+        <span class="dept-topbar-sub">Tường Trình Phẫu Thuật Chuẩn Hóa (26 mẫu · ≤ 1024 ký tự HIS)</span>
       </div>
     </a>
     <div class="header-right-group">
@@ -766,7 +766,7 @@
       <div class="sidebar-footer">
         <div class="progress-pill">
           <span>Đã chuẩn hoá</span>
-          <span id="progressBadge" class="progress-badge">25 mẫu chuẩn</span>
+          <span id="progressBadge" class="progress-badge">26 mẫu chuẩn</span>
         </div>
       </div>
     </aside>
@@ -2288,6 +2288,99 @@
       return lines.join("\n");
     }
 
+    function generateBrainTumor(params) {
+      const side =
+        params.side === "left" ? "left" : params.side === "right" ? "right" : "midline";
+      const sideText = side === "left" ? "bên trái" : side === "right" ? "bên phải" : "đường giữa";
+      const oppSideText = side === "left" ? "bên phải" : "bên trái";
+      const region = params.region || "frontoparietal";
+      const regMap = {
+        frontoparietal: "trán - đỉnh",
+        frontal: "trán",
+        parietooccipital: "đỉnh - chẩm",
+        temporal: "thái dương",
+        "posterior-fossa": "hố sau"
+      };
+      const regDesc = regMap[region] || "trán - đỉnh";
+      const corridor =
+        region === "posterior-fossa"
+          ? "suboccipital"
+          : params.corridor || (side === "midline" ? "interhemispheric" : "transcortical");
+      const sizeStr = String(params.tumorSize || "").trim() || "... x ... cm";
+      const resMap = {
+        total: "tối đa / toàn bộ khối u",
+        subtotal: "gần toàn bộ khối u",
+        partial: "một phần khối u giảm áp"
+      };
+      const resectionDesc = resMap[params.resection] || resMap.total;
+      const duraClosure = params.duraClosure === "graft" ? "graft" : "primary";
+      const drain = params.drain !== false;
+
+      let posLine;
+      if (region === "posterior-fossa" || region === "parietooccipital") {
+        posLine = "- Đặt bệnh nhân nằm sấp, cố định đầu trên khung cố định đầu.";
+      } else if (side === "midline") {
+        posLine = "- Đặt bệnh nhân nằm ngửa tư thế trung gian, hơi gập nhẹ đầu trên khung cố định đầu.";
+      } else {
+        posLine = `- Đặt bệnh nhân nằm ngửa, kê gối dưới vai ${sideText}, đầu xoay sang ${oppSideText} trên khung cố định đầu.`;
+      }
+
+      const lines = ["- Gây mê nội khí quản.", posLine];
+
+      if (region === "posterior-fossa") {
+        lines.push(
+          "- Rạch da đường giữa vùng chẩm - cổ bộc lộ xương chẩm và hố sau.",
+          "- Khoan sọ và mở nắp xương sọ hố sau đường giữa.",
+          "- Mở màng cứng hình chữ Y, mở bể lớn dẫn lưu dịch não tủy làm xẹp tiểu não."
+        );
+      } else if (side === "midline") {
+        lines.push(
+          `- Rạch da hình vòng cung qua đường giữa vùng ${regDesc}, lật vạt da đầu bộc lộ xương sọ.`,
+          `- Khoan sọ và mở nắp xương sọ vùng ${regDesc} qua đường giữa, bảo vệ xoang tĩnh mạch dọc trên.`,
+          "- Treo màng cứng, cầm máu và mở màng cứng vòng cung quay về phía xoang tĩnh mạch dọc trên."
+        );
+      } else {
+        lines.push(
+          `- Rạch da hình vòng cung vùng ${regDesc} ${sideText}, tách cân cơ bộc lộ xương sọ.`,
+          `- Khoan sọ và mở nắp xương sọ vùng ${regDesc} ${sideText} tương ứng vị trí khối u.`,
+          "- Treo màng cứng xung quanh, cầm máu và mở màng cứng vòng cung bộc lộ vỏ não."
+        );
+      }
+
+      if (region === "posterior-fossa" || corridor === "suboccipital") {
+        lines.push(
+          `- Dưới kính vi phẫu, tách đường giữa tiểu não / khe hạnh nhân tiếp cận khối u não đường giữa hố sau (~${sizeStr}).`
+        );
+      } else if (corridor === "interhemispheric") {
+        lines.push(
+          `- Dưới kính vi phẫu, vén nhẹ bán cầu não đi dọc khe liên bán cầu (bảo tồn tĩnh mạch cầu), tiếp cận khối u não đường giữa vùng ${regDesc} (~${sizeStr}).`
+        );
+      } else {
+        lines.push(
+          `- Dưới kính vi phẫu, mở vỏ não theo rãnh não vùng ${regDesc}${side === "midline" ? " đường giữa" : " " + sideText}, tiếp cận khối u nhu mô não (~${sizeStr}).`
+        );
+      }
+
+      lines.push(
+        `- Làm rỗng trung tâm khối u, phẫu tích lấy ${resectionDesc} gửi giải phẫu bệnh, bảo tồn nhu mô não lành và mạch máu - thần kinh lân cận.`,
+        "- Bơm rửa, cầm máu kỹ hố u và đặt vật liệu cầm máu."
+      );
+
+      if (duraClosure === "primary") {
+        lines.push("- Khâu kín màng cứng chống rò dịch não tủy.");
+      } else {
+        lines.push("- Vá kín màng cứng bằng cân cơ tự thân hoặc màng cứng nhân tạo.");
+      }
+
+      lines.push("- Đặt lại nắp xương sọ cố định bằng hệ thống nẹp vít sọ.");
+      if (drain) {
+        lines.push("- Đặt 01 dẫn lưu dưới da đầu, đóng vết mổ theo lớp giải phẫu (3 lớp).");
+      } else {
+        lines.push("- Đóng vết mổ theo lớp giải phẫu (3 lớp).");
+      }
+      return lines.join("\n");
+    }
+
     function generateScalpFlap(params) {
       const side = params.side || "right";
       const sidePhrase =
@@ -2814,6 +2907,25 @@
           drain: true
         }),
         generate: generateMeningioma
+      },
+      {
+        id: "u-nao",
+        group: "Sọ não",
+        shortTag: "U não",
+        shortTitle: "Vi phẫu lấy u não (đường giữa / các vùng)",
+        fullTitle: "PHẪU THUẬT VI PHẪU LẤY U NÃO BẰNG ĐƯỜNG MỞ NẮP SỌ",
+        keywords: "u nao u nao duong giua mo nap so glioma u trong truc di can the chai ho sau ban cau lien ban cau",
+        supportsDualSide: false,
+        defaultState: () => ({
+          side: "midline",
+          region: "frontoparietal",
+          corridor: "interhemispheric",
+          tumorSize: "4 x 4 cm",
+          resection: "total",
+          duraClosure: "primary",
+          drain: true
+        }),
+        generate: generateBrainTumor
       }
     ];
 
@@ -6266,6 +6378,114 @@
 
     }
 
+    function renderBrainTumorConfig(card, st) {
+      const row1 = document.createElement("div");
+      row1.className = "config-row";
+      row1.appendChild(
+        createSegBlock(
+          "Vị trí bên / đường giữa",
+          [
+            { val: "midline", label: "Đường giữa" },
+            { val: "left", label: "Bên Trái" },
+            { val: "right", label: "Bên Phải" }
+          ],
+          st.side,
+          (v) => {
+            st.side = v;
+            if (st.region !== "posterior-fossa") {
+              st.corridor = v === "midline" ? "interhemispheric" : "transcortical";
+            }
+          },
+          "active-teal"
+        )
+      );
+      row1.appendChild(
+        createSegBlock(
+          "Vùng giải phẫu",
+          [
+            { val: "frontoparietal", label: "Trán - đỉnh" },
+            { val: "frontal", label: "Trán" },
+            { val: "parietooccipital", label: "Đỉnh - chẩm" },
+            { val: "temporal", label: "Thái dương" },
+            { val: "posterior-fossa", label: "Hố sau" }
+          ],
+          st.region,
+          (v) => {
+            st.region = v;
+            if (v === "posterior-fossa") {
+              st.corridor = "suboccipital";
+            } else if (st.corridor === "suboccipital") {
+              st.corridor = st.side === "midline" ? "interhemispheric" : "transcortical";
+            }
+          }
+        )
+      );
+      card.appendChild(row1);
+
+      const row2 = document.createElement("div");
+      row2.className = "config-row";
+      row2.appendChild(
+        createSegBlock(
+          "Đường tiếp cận nhu mô",
+          [
+            { val: "interhemispheric", label: "Khe liên bán cầu (đường giữa)" },
+            { val: "transcortical", label: "Qua vỏ não / rãnh não" },
+            { val: "suboccipital", label: "Dưới chẩm đường giữa" }
+          ],
+          st.corridor,
+          (v) => { st.corridor = v; }
+        )
+      );
+      row2.appendChild(
+        createInputBlock(
+          "Kích thước u",
+          st.tumorSize,
+          "",
+          (v) => { st.tumorSize = v; },
+          { type: "text", width: "120px" }
+        )
+      );
+      card.appendChild(row2);
+
+      const row3 = document.createElement("div");
+      row3.className = "config-row";
+      row3.appendChild(
+        createSegBlock(
+          "Mức độ lấy u",
+          [
+            { val: "total", label: "Tối đa / toàn bộ u" },
+            { val: "subtotal", label: "Gần toàn bộ u" },
+            { val: "partial", label: "Một phần / giảm áp" }
+          ],
+          st.resection,
+          (v) => { st.resection = v; }
+        )
+      );
+      row3.appendChild(
+        createSegBlock(
+          "Đóng màng cứng",
+          [
+            { val: "primary", label: "Khâu kín màng cứng" },
+            { val: "graft", label: "Vá màng cứng" }
+          ],
+          st.duraClosure,
+          (v) => { st.duraClosure = v; }
+        )
+      );
+      row3.appendChild(
+        createSegBlock(
+          "Dẫn lưu",
+          [
+            { val: true, label: "Có đặt 01 dẫn lưu" },
+            { val: false, label: "Không đặt dẫn lưu" }
+          ],
+          st.drain,
+          (v) => { st.drain = v; }
+        )
+      );
+      card.appendChild(row3);
+    }
+
     function renderScalpFlapConfig(card, st) {
       const row1 = document.createElement("div");
       row1.className = "config-row";
@@ -6386,7 +6606,8 @@
       "kep-tui-phinh": renderAneurysmConfig,
       "giai-ep-tk-v": renderMVD5Config,
       "u-day-8": renderVestibularConfig,
-      "u-mang-nao": renderMeningiomaConfig
+      "u-mang-nao": renderMeningiomaConfig,
+      "u-nao": renderBrainTumorConfig
     };
 
     function renderConfig() {
