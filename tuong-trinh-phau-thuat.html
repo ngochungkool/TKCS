@@ -1930,7 +1930,12 @@
       const side = params.side === "left" ? "left" : "right";
       const sideText = side === "left" ? "bên trái" : "bên phải";
       const oppSideText = side === "left" ? "bên phải" : "bên trái";
-      const hemorrhagic = params.hemorrhagicTransform !== false;
+      const hemorrhagicMode =
+        params.hemorrhagicTransform === false || params.hemorrhagicTransform === "none"
+          ? "none"
+          : params.hemorrhagicTransform === "hemorrhagic-sdh"
+            ? "hemorrhagic-sdh"
+            : "hemorrhagic";
       const drain = params.drain !== false;
 
       const lines = [
@@ -1943,7 +1948,11 @@
         "- Khâu treo màng cứng xung quanh vào bờ xương sọ."
       ];
 
-      if (hemorrhagic) {
+      if (hemorrhagicMode === "hemorrhagic-sdh") {
+        lines.push(
+          "- Mở màng cứng rộng hình vòng cung / hình sao, lấy máu tụ dưới màng cứng kèm máu tụ ổ nhồi máu chuyển dạng xuất huyết và cầm máu nhẹ nhàng."
+        );
+      } else if (hemorrhagicMode === "hemorrhagic") {
         lines.push(
           "- Mở màng cứng rộng hình vòng cung / hình sao, lấy máu tụ ổ nhồi máu chuyển dạng xuất huyết và cầm máu nhẹ nhàng."
         );
@@ -2718,11 +2727,11 @@
         shortTag: "Nhồi máu não",
         shortTitle: "Mở sọ giải áp điều trị nhồi máu não",
         fullTitle: "PHẪU THUẬT MỞ SỌ GIẢI ÁP ĐIỀU TRỊ NHỒI MÁU NÃO DIỆN RỘNG",
-        keywords: "nhoi mau nao mo so giai ap decompressive craniectomy phu nao",
+        keywords: "nhoi mau nao mo so giai ap decompressive craniectomy phu nao chuyen dang xuat huyet",
         supportsDualSide: true,
         defaultState: () => ({
           side: "right",
-          hemorrhagicTransform: true,
+          hemorrhagicTransform: "hemorrhagic-sdh",
           drain: true
         }),
         generate: generateDecompressiveCraniectomy
@@ -5973,17 +5982,6 @@
       );
       row1.appendChild(
         createSegBlock(
-          "Chuyển dạng xuất huyết",
-          [
-            { val: true, label: "Có chuyển dạng xuất huyết" },
-            { val: false, label: "Không xuất huyết" }
-          ],
-          st.hemorrhagicTransform,
-          (v) => { st.hemorrhagicTransform = v; }
-        )
-      );
-      row1.appendChild(
-        createSegBlock(
           "Dẫn lưu",
           [
             { val: true, label: "Có đặt 01 dẫn lưu" },
@@ -5993,7 +5991,22 @@
           (v) => { st.drain = v; }
         )
       );
+      const row2 = document.createElement("div");
+      row2.className = "config-row";
+      row2.appendChild(
+        createSegBlock(
+          "Chuyển dạng xuất huyết",
+          [
+            { val: "hemorrhagic-sdh", label: "Chuyển dạng xuất huyết + Máu tụ dưới màng cứng" },
+            { val: "hemorrhagic", label: "Chỉ chuyển dạng xuất huyết" },
+            { val: "none", label: "Không xuất huyết" }
+          ],
+          st.hemorrhagicTransform,
+          (v) => { st.hemorrhagicTransform = v; }
+        )
+      );
       card.appendChild(row1);
+      card.appendChild(row2);
     }
 
     function renderOpenTBIConfig(card, st) {
